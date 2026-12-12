@@ -1,0 +1,44 @@
+{
+  "name": "agent-factory",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "mysql2": "^3.26.1",
+    "next": "^16.5.0",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
+    "tailwindcss": "^4.3.5",
+    "typeorm": "^1.1.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "migrate": "node --env-file-if-exists=.env.local --import tsx scripts/migrate.ts",
+    "preflight": "node --env-file-if-exists=.env.local --import tsx scripts/preflight.ts",
+    "dev": "pnpm migrate && NEXT_TELEMETRY_DISABLED=1 next dev -H 127.0.0.1",
+    "dev:worker": "pnpm migrate && node --env-file-if-exists=.env.local --import tsx worker/index.ts",
+    "dev:worker:fake": "FAKE_ADAPTERS=1 pnpm dev:worker",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "start": "NEXT_TELEMETRY_DISABLED=1 next start -H 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "agent:image": "docker build -t agent-factory-agent:latest docker/agent",
+    "egress:check": "node --import tsx scripts/egress-check.ts",
+    "ci:check": "node --env-file-if-exists=.env.local --import tsx scripts/ci-check.ts",
+    "smoke": "node --env-file-if-exists=.env.local --import tsx scripts/smoke.ts"
+  }
+}

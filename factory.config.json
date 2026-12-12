@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "name": "lint",
+      "cmd": "pnpm lint"
+    },
+    {
+      "name": "test",
+      "cmd": "pnpm test"
+    },
+    {
+      "name": "build",
+      "cmd": "pnpm build"
+    }
+  ],
+  "maxParallelTasks": 2,
+  "reworkLimit": 2
+}

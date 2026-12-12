@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    stop_grace_period: 60s
+    volumes:
+      - ${MYSQL_DATA_DIR:-./db}:/var/lib/mysql
+    command:
+      [
+        "--innodb-buffer-pool-size=128M",
+        "--innodb-dedicated-server=OFF",
+        "--performance-schema=OFF",
+      ]
+    environment:
+      - MYSQL_ROOT_PASSWORD=docker
+      - MYSQL_DATABASE=agent_factory
+    healthcheck:
+      test:
+        ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pdocker"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+    # Claude in the factory runs with all permissions bypassed and must not reach the database.
+    # The port is on loopback only for next dev on the host. The internal factory network has no route to it.
+    ports:
+      - "127.0.0.1:3337:3306"
+    networks:
+      - db
+
+networks:
+  db:
+

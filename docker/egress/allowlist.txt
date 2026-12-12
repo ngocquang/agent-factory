@@ -1,0 +1,6 @@
+# Hosts the agent container may reach, through CONNECT on port 443 only.
+# "*.example.com" matches subdomains. A plain entry matches that host only.
+# Edits apply to the next connection.
+
+api.anthropic.com
+registry.npmjs.org
